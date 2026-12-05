@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://b3gs3cenxaajo"]
 
+[ext_resource type="Script" uid="uid://br1nrbdg38tve" path="res://Scripts/enemigo.gd" id="1_nxnwl"]
 [ext_resource type="Texture2D" uid="uid://b4yfjlxut3viv" path="res://icon.svg" id="1_rh4lt"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_austa"]
@@ -8,6 +9,7 @@ radius = 64.0
 [node name="Enemigo" type="Node2D" unique_id=216441568]
 
 [node name="Cuerpo" type="CharacterBody2D" parent="." unique_id=1571870696]
+script = ExtResource("1_nxnwl")
 
 [node name="Sprite2D" type="Sprite2D" parent="Cuerpo" unique_id=774605992]
 modulate = Color(1, 0, 0.011764706, 1)
