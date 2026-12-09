@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://4o1e0kotprbx"]
+
+[ext_resource type="PackedScene" uid="uid://bkb3heijgt684" path="res://Escenas/Personaje_1.tscn" id="1_w4o5q"]
+[ext_resource type="PackedScene" uid="uid://b3gs3cenxaajo" path="res://Escenas/Enemigo.tscn" id="2_vdr8n"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_mvknu"]
+vertices = PackedVector2Array(1142, 638, 10, 638, 10, 10, 1142, 10)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(0, 0, 1152, 0, 1152, 648, 0, 648)])
+
+[node name="ScreenPrueba" type="Node2D" unique_id=631465269]
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=897805461]
+navigation_polygon = SubResource("NavigationPolygon_mvknu")
+
+[node name="Personaje" parent="." unique_id=2056063512 instance=ExtResource("1_w4o5q")]
+position = Vector2(192, 288)
+
+[node name="Enemigo" parent="." unique_id=732803941 instance=ExtResource("2_vdr8n")]
+position = Vector2(976, 296)
+velocidad_movimiento = 400.0

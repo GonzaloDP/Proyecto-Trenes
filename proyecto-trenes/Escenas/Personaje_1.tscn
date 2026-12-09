@@ -7,16 +7,14 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_n4n7x"]
 radius = 64.49806
 
-[node name="Personaje 1" type="Node2D" unique_id=418594856]
-
-[node name="Cuerpo" type="CharacterBody2D" parent="." unique_id=378459689]
+[node name="Personaje" type="CharacterBody2D" unique_id=2056063512]
 script = ExtResource("1_hybwj")
 velocidad_movimiento = 500.0
 
-[node name="Sprite2D" type="Sprite2D" parent="Cuerpo" unique_id=119477585]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=119477585]
 texture = ExtResource("1_xsm05")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Cuerpo" unique_id=294168806]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=294168806]
 shape = SubResource("CircleShape2D_n4n7x")
 
 [node name="Movimiento" type="Node" parent="." unique_id=394902271]

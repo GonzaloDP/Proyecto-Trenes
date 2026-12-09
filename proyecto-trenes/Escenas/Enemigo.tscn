@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://b3gs3cenxaajo"]
+
+[ext_resource type="Script" uid="uid://br1nrbdg38tve" path="res://Scripts/enemigo.gd" id="1_nxnwl"]
+[ext_resource type="Texture2D" uid="uid://b4yfjlxut3viv" path="res://icon.svg" id="1_rh4lt"]
+[ext_resource type="Script" uid="uid://bejt1l7sreayo" path="res://Scripts/tomar_personaje.gd" id="3_hbr6x"]
+[ext_resource type="Script" uid="uid://d3guf6ajo22o0" path="res://Scripts/movimiento_enemigo.gd" id="4_id87n"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_austa"]
+radius = 64.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hbr6x"]
+radius = 336.0
+
+[node name="Enemigo" type="CharacterBody2D" unique_id=732803941]
+script = ExtResource("1_nxnwl")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=774605992]
+modulate = Color(1, 0, 0.011764706, 1)
+texture = ExtResource("1_rh4lt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=536984199]
+shape = SubResource("CircleShape2D_austa")
+
+[node name="TomarPersonaje" type="Node" parent="." unique_id=600300051]
+script = ExtResource("3_hbr6x")
+
+[node name="Navegacion" type="NavigationAgent2D" parent="." unique_id=2143222454]
+
+[node name="AreaDeteccion" type="Area2D" parent="." unique_id=1637291730]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaDeteccion" unique_id=539808879]
+shape = SubResource("CircleShape2D_hbr6x")
+debug_color = Color(0.9882353, 0.7882353, 0.85490197, 0.25882354)
+
+[node name="Movimiento" type="Node" parent="." unique_id=483295178]
+script = ExtResource("4_id87n")
