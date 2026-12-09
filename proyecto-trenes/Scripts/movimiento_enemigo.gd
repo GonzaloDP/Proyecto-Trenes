@@ -18,7 +18,12 @@ func _physics_process(_delta: float) -> void: #Esto maneja el movimiento
 		navegacion.target_position = mi_enemigo.personaje.position #Le damos a la navegación un punto, que en este caso es la posición actualizada del player
 		mi_enemigo.velocity = mi_enemigo.position.direction_to(navegacion.get_next_path_position()) * mi_enemigo.velocidad_movimiento #Movemos al enemigo a la posición de la navegación
 		
-		mi_enemigo.move_and_slide() #Este método es para que se actualicen las físicas del enemigo
+		var distancia = mi_enemigo.global_position.distance_to(mi_enemigo.personaje.global_position)
+		
+		if distancia <= mi_enemigo.distancia_ataque: #Este bloque es para que cuando llegue a la distancia de ataque se detenga, más adelante se colocorá el método que utiliza para atacar
+			mi_enemigo.velocity = Vector2.ZERO
+	
+	mi_enemigo.move_and_slide() #Este método es para que se actualicen las físicas del enemigo
 
 func _on_body_detected(body: CharacterBody2D): #Método para actualizar la señal de cuando entra un cuerpo al área
 	if body != mi_enemigo.personaje:
