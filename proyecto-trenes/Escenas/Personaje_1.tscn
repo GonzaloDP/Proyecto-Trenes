@@ -3,13 +3,20 @@
 [ext_resource type="Script" uid="uid://gm5qa4l12ssc" path="res://Scripts/personaje_1.gd" id="1_hybwj"]
 [ext_resource type="Texture2D" uid="uid://b4yfjlxut3viv" path="res://icon.svg" id="1_xsm05"]
 [ext_resource type="Script" uid="uid://bkqhqs64vru16" path="res://Scripts/movimiento_personajes.gd" id="3_u2xbl"]
+[ext_resource type="Script" uid="uid://cqywdl0llgvb4" path="res://Scripts/ataque_debil_personaje.gd" id="4_e8wyo"]
+[ext_resource type="Script" uid="uid://cn4b6s86j8qlw" path="res://Scripts/ataque_fuerte_personaje.gd" id="5_niof6"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_n4n7x"]
 radius = 64.49806
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n4n7x"]
+size = Vector2(32, 80)
+
 [node name="Personaje" type="CharacterBody2D" unique_id=2056063512]
 script = ExtResource("1_hybwj")
 velocidad_movimiento = 500.0
+duracion_ataque = 3.0
+enfriamiento_ataque = 1.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=119477585]
 texture = ExtResource("1_xsm05")
@@ -19,3 +26,17 @@ shape = SubResource("CircleShape2D_n4n7x")
 
 [node name="Movimiento" type="Node" parent="." unique_id=394902271]
 script = ExtResource("3_u2xbl")
+
+[node name="Ataques" type="Area2D" parent="." unique_id=1097638073]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ataques" unique_id=1333432474]
+position = Vector2(112, 0)
+shape = SubResource("RectangleShape2D_n4n7x")
+disabled = true
+debug_color = Color(0, 0.627451, 0.5176471, 0.5372549)
+
+[node name="AtaqueDebil" type="Node" parent="." unique_id=111334787]
+script = ExtResource("4_e8wyo")
+
+[node name="AtaqueFuerte" type="Node" parent="." unique_id=1254228571]
+script = ExtResource("5_niof6")
