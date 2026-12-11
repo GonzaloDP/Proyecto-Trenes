@@ -11,7 +11,7 @@ class_name Jugador #Se le agrega la clase Jugador a todos los personajes instanc
 
 var puede_atacar: bool = true #Booleano que controla cuando el jugador puede atacar
 var atacando: bool = false #Otro booleano que nos dice cuando el jugador está atacando
-var puede_moverse: bool = true
+var puede_moverse: bool = true #Variable para manejar que cuando el personaje le pase algo se detenga
 
 func _ready() -> void:
 	add_to_group("player") #Apenas comienza el juego se crea y mete dentro del grupo de player.
