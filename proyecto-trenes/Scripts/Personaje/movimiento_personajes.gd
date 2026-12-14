@@ -14,7 +14,7 @@ func _physics_process(_delta: float) -> void:
 	
 	personaje.move_and_slide()
 
-func get_direction(direction: Vector2):
+func get_direction(direction: Vector2): #Función para cambiar la dirección y posición del área de golpe
 	if direction == Vector2.ZERO:
 		return
 	
