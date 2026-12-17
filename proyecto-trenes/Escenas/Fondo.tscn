@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dsn217l4ny55o"]
+
+[ext_resource type="Texture2D" uid="uid://daxkntlee2nby" path="res://Arte/Fondo x3 roto.png" id="1_0fnwi"]
+
+[node name="Node2D" type="Node2D" unique_id=166841027]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1484081631]
+position = Vector2(567, 308)
+scale = Vector2(3.77, 3.77)
+texture = ExtResource("1_0fnwi")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=440551853]
+color = Color(0.60375273, 0.9804085, 0.60809296, 1)
