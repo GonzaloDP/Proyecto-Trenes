@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://bkb3heijgt684"]
 
-[ext_resource type="Script" uid="uid://gm5qa4l12ssc" path="res://Scripts/personaje_1.gd" id="1_hybwj"]
+[ext_resource type="Script" uid="uid://gm5qa4l12ssc" path="res://Scripts/Personaje/personaje_1.gd" id="1_hybwj"]
 [ext_resource type="Texture2D" uid="uid://b4yfjlxut3viv" path="res://icon.svg" id="1_xsm05"]
-[ext_resource type="Script" uid="uid://bkqhqs64vru16" path="res://Scripts/movimiento_personajes.gd" id="3_u2xbl"]
-[ext_resource type="Script" uid="uid://cqywdl0llgvb4" path="res://Scripts/ataque_debil_personaje.gd" id="4_e8wyo"]
-[ext_resource type="Script" uid="uid://cn4b6s86j8qlw" path="res://Scripts/ataque_fuerte_personaje.gd" id="5_niof6"]
+[ext_resource type="Script" uid="uid://bkqhqs64vru16" path="res://Scripts/Personaje/movimiento_personajes.gd" id="3_u2xbl"]
+[ext_resource type="Script" uid="uid://cqywdl0llgvb4" path="res://Scripts/Personaje/ataque_debil_personaje.gd" id="4_e8wyo"]
+[ext_resource type="Script" uid="uid://cn4b6s86j8qlw" path="res://Scripts/Personaje/ataque_fuerte_personaje.gd" id="5_niof6"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_n4n7x"]
 radius = 64.49806

@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://b3gs3cenxaajo"]
 
-[ext_resource type="Script" uid="uid://br1nrbdg38tve" path="res://Scripts/enemigo.gd" id="1_nxnwl"]
+[ext_resource type="Script" uid="uid://br1nrbdg38tve" path="res://Scripts/Enemigos/enemigo.gd" id="1_nxnwl"]
 [ext_resource type="Texture2D" uid="uid://b4yfjlxut3viv" path="res://icon.svg" id="1_rh4lt"]
-[ext_resource type="Script" uid="uid://bejt1l7sreayo" path="res://Scripts/tomar_personaje.gd" id="3_hbr6x"]
-[ext_resource type="Script" uid="uid://d3guf6ajo22o0" path="res://Scripts/movimiento_enemigo.gd" id="4_id87n"]
+[ext_resource type="Script" uid="uid://bejt1l7sreayo" path="res://Scripts/Enemigos/tomar_personaje.gd" id="3_hbr6x"]
+[ext_resource type="Script" uid="uid://d3guf6ajo22o0" path="res://Scripts/Enemigos/movimiento_enemigo.gd" id="4_id87n"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_austa"]
 radius = 64.0
