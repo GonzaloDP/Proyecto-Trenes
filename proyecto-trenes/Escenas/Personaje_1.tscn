@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://bkqhqs64vru16" path="res://Scripts/Personaje/movimiento_personajes.gd" id="3_u2xbl"]
 [ext_resource type="Script" uid="uid://cqywdl0llgvb4" path="res://Scripts/Personaje/ataque_debil_personaje.gd" id="4_e8wyo"]
 [ext_resource type="Script" uid="uid://cn4b6s86j8qlw" path="res://Scripts/Personaje/ataque_fuerte_personaje.gd" id="5_niof6"]
+[ext_resource type="Script" uid="uid://d1tjwejv3ti4m" path="res://Scripts/Personaje/hacer_daño.gd" id="6_goidb"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_n4n7x"]
 radius = 64.49806
@@ -37,6 +38,13 @@ debug_color = Color(0, 0.627451, 0.5176471, 0.5372549)
 
 [node name="AtaqueDebil" type="Node" parent="." unique_id=111334787]
 script = ExtResource("4_e8wyo")
+"daño_debil" = 2.0
 
 [node name="AtaqueFuerte" type="Node" parent="." unique_id=1254228571]
 script = ExtResource("5_niof6")
+"daño_fuerte" = 5.0
+
+[node name="HacerDaño" type="Node" parent="." unique_id=659811479]
+script = ExtResource("6_goidb")
+
+[connection signal="body_entered" from="Ataques" to="HacerDaño" method="_on_ataques_body_entered"]

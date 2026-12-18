@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://b4yfjlxut3viv" path="res://icon.svg" id="1_rh4lt"]
 [ext_resource type="Script" uid="uid://bejt1l7sreayo" path="res://Scripts/Enemigos/tomar_personaje.gd" id="3_hbr6x"]
 [ext_resource type="Script" uid="uid://d3guf6ajo22o0" path="res://Scripts/Enemigos/movimiento_enemigo.gd" id="4_id87n"]
+[ext_resource type="Script" uid="uid://dfbpj0uchuq05" path="res://Scripts/Enemigos/tomar_daño.gd" id="5_c0vl1"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_austa"]
 radius = 64.0
@@ -13,6 +14,7 @@ radius = 336.0
 
 [node name="Enemigo" type="CharacterBody2D" unique_id=732803941]
 script = ExtResource("1_nxnwl")
+vida_maxima = 10
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=774605992]
 modulate = Color(1, 0, 0.011764706, 1)
@@ -34,3 +36,6 @@ debug_color = Color(0.9882353, 0.7882353, 0.85490197, 0.25882354)
 
 [node name="Movimiento" type="Node" parent="." unique_id=483295178]
 script = ExtResource("4_id87n")
+
+[node name="TomarDaño" type="Node" parent="." unique_id=249956094]
+script = ExtResource("5_c0vl1")
