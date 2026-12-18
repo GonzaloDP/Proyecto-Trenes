@@ -18,5 +18,5 @@ position = Vector2(192, 288)
 
 [node name="Enemigo" parent="." unique_id=732803941 instance=ExtResource("2_vdr8n")]
 position = Vector2(976, 296)
-velocidad_movimiento = 400.0
+velocidad_movimiento = 200.0
 distancia_ataque = 150.0

@@ -7,10 +7,11 @@ extends Node #Script creado para manejar el movimiento de los enemigos
 var jugador_detectado: bool = false #Booleano para controlar el movimiento del enemigo dependiendo de si tomamos o no al player
 var alineado: bool = false
 
-var margen_alineacion: float = 18.0 #Este es el margen en píxeles que busca el enemigo para poder alinearse en el eje Y del personaje
-var margen_reajuste: float = 40.0
+var margen_alineacion: float = 5.0 #Este es el margen en píxeles que busca el enemigo para poder alinearse en el eje Y del personaje
+var margen_reajuste: float = 5.0
 var desfase_y: float = 0.0
 var lado_ataque: float = 1.0
+var margen_cambio_lado: float = 20.0
 
 func _ready() -> void:
 	area_deteccion.body_entered.connect(_on_body_detected) #Señal que se activa cuando entra un player en el área
@@ -25,6 +26,9 @@ func _physics_process(_delta: float) -> void: #Esto maneja el movimiento
 	
 	var jugador = mi_enemigo.personaje #Variable que minimiza el llamado del personaje
 	var diferencia = jugador.global_position - mi_enemigo.global_position #Acá tomamos el número exacto que de distancia entre el personaje y el enemigo, en un Vector2
+	
+	actualizar_lado_ataque(diferencia.x)
+	
 	var objetivo_y = jugador.global_position.y + desfase_y #Variable para calcula el lugar a dónde tiene que ir en Y
 	var objetivo_x = jugador.global_position.x - lado_ataque * mi_enemigo.distancia_ataque #Esta variable hace una formula para que el enemigo siempre se coloque en derecha o iquierda del jugador y se detenga en la distancia que tiene de ataque
 	
@@ -79,3 +83,9 @@ func _on_body_exited(body: CharacterBody2D):
 	if body == mi_enemigo.personaje:
 		jugador_detectado = false #Si sale el player la variable cambia a false para detener el movimiento
 		alineado = false
+
+func actualizar_lado_ataque(diferencia_x: float): #Esta función funciona para que el enemigo no se ponga idiota y no quira ir siempre para un sólo lado del pj xd
+	if diferencia_x > margen_cambio_lado:
+		lado_ataque = 1.0
+	elif diferencia_x < -margen_cambio_lado:
+		lado_ataque = -1.0
