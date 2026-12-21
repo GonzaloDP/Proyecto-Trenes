@@ -6,8 +6,6 @@ var retroceso_pendiente: Vector2 = Vector2.ZERO #Variable que controla la direcc
 var desaceleracion_retroceso: float = 1000.0 #Variable que controla la distancia a la que se mueve
 
 func tomar_daño(daño: int, direccion: Vector2, fuerza: float): #Función que es llamada a través del daño del personaje
-	print("Recibi tanto daño: ", daño)
-	
 	mi_enemigo.vida_actual -= daño
 	
 	retroceso_pendiente = direccion.normalized() * fuerza
