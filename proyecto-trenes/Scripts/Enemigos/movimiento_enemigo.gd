@@ -40,25 +40,28 @@ func _physics_process(_delta: float) -> void: #Esto maneja el movimiento
 	var objetivo_y = jugador.global_position.y + desfase_y #Variable para calcula el lugar a dónde tiene que ir en Y
 	var objetivo_x = jugador.global_position.x - lado_ataque * mi_enemigo.distancia_ataque #Esta variable hace una formula para que el enemigo siempre se coloque en derecha o iquierda del jugador y se detenga en la distancia que tiene de ataque
 	
-	if alineado and abs(diferencia.y - desfase_y) > margen_reajuste: #Condición que revisa si está alineado tanto en X como en Y, sino lo manda a alinearse
+	var distancia_x = abs(mi_enemigo.global_position.x - objetivo_x)
+	var distancia_y = abs(mi_enemigo.global_position.y - objetivo_y)
+	
+	if distancia_x <= 8.0 and distancia_y <= margen_alineacion:
+		mi_enemigo.velocity = Vector2.ZERO
+		mirar_al_jugador()
+		mi_enemigo.move_and_slide()
+		
+		ataque.hacer_ataque()
+		return
+	
+	if alineado and abs(diferencia.y - desfase_y) > margen_reajuste:
 		alineado = false
 	
-	if not alineado: #La condición anterior lo manda a esta condición, que con las variables anteriores hace el calculo para darle una coordenada para alinearse
+	if not alineado:
 		navegacion.target_position = Vector2(objetivo_x, objetivo_y)
 		
 		if abs(objetivo_y - mi_enemigo.global_position.y) <= margen_alineacion:
 			alineado = true
 	else:
 		navegacion.target_position = Vector2(objetivo_x, objetivo_y)
-		
-		if abs(mi_enemigo.global_position.x - objetivo_x) <= 8.0: # and abs(mi_enemigo.global_position.y - objetivo_y) <= margen_alineacion:
-			mi_enemigo.velocity = Vector2.ZERO
-			mirar_al_jugador() #Acá, en el ready y en la condicional de abajo es llamado para que mire al pj
-			
-			mi_enemigo.move_and_slide()
-			ataque.hacer_ataque() #Acá llamamos al ataque del enemigo
-			return
-		
+	
 	if not navegacion.is_navigation_finished(): #Esto nos devuelve si el navigation terminó de moverse, sino, le da una nueva posición y un lugar hacia donde moverse con las variables debajo
 		var siguiente_posicion = navegacion.get_next_path_position()
 		var direccion = mi_enemigo.global_position.direction_to(siguiente_posicion)

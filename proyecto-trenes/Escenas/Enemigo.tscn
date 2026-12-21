@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://d3guf6ajo22o0" path="res://Scripts/Enemigos/movimiento_enemigo.gd" id="4_id87n"]
 [ext_resource type="Script" uid="uid://dfbpj0uchuq05" path="res://Scripts/Enemigos/tomar_daño.gd" id="5_c0vl1"]
 [ext_resource type="Script" uid="uid://3oxopmawsh5x" path="res://Scripts/Enemigos/ataque_enemigo.gd" id="6_qxddr"]
+[ext_resource type="Script" uid="uid://lhfr23nk1tux" path="res://Scripts/Enemigos/hacer_daño_enemigo.gd" id="7_r7vpg"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_austa"]
 radius = 64.0
@@ -52,5 +53,11 @@ script = ExtResource("5_c0vl1")
 
 [node name="Ataque" type="Node" parent="." unique_id=761922164]
 script = ExtResource("6_qxddr")
-duracion_ataque_enemigo = 1.0
+"daño_enemigo" = 5.0
+duracion_ataque_enemigo = 0.1
 enfriamiento_ataque_enemigo = 2.0
+
+[node name="HacerDaño" type="Node" parent="." unique_id=951337271]
+script = ExtResource("7_r7vpg")
+
+[connection signal="body_entered" from="AreaGolpe" to="HacerDaño" method="_on_area_golpe_body_entered"]

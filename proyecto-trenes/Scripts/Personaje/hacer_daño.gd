@@ -1,7 +1,6 @@
 extends Node
 
 @onready var mi_personaje: CharacterBody2D = get_parent()
-@onready var area_de_golpe = mi_personaje.get_node("Ataques")
 
 var daño: int = 0
 

@@ -1,7 +1,12 @@
 extends Node
 
-func _ready() -> void:
-	pass
+@onready var mi_personaje: CharacterBody2D = get_parent()
 
-func _process(_delta: float) -> void:
-	pass
+func tomar_daño(daño: int): #Nuestro player recibe el daño acá
+	mi_personaje.vida_actual -= daño
+	
+	if mi_personaje.vida_actual <= 0:
+		morir()
+
+func morir():
+	mi_personaje.queue_free()
