@@ -5,6 +5,7 @@ extends Node #Script creado para manejar el movimiento de los enemigos
 @onready var area_deteccion: Area2D = get_parent().get_node("AreaDeteccion") #Referencia del área 2d que usamos para detectar quien entra en el rango del área
 @onready var area_golpe:Area2D = mi_enemigo.get_node("AreaGolpe")
 @onready var ataque: Node = mi_enemigo.get_node("Ataque")
+@onready var recibir_daño: Node = mi_enemigo.get_node("TomarDaño")
 
 var jugador_detectado: bool = false #Booleano para controlar el movimiento del enemigo dependiendo de si tomamos o no al player
 var alineado: bool = false
@@ -26,9 +27,12 @@ func _ready() -> void:
 	mirar_al_jugador()
 
 func _physics_process(_delta: float) -> void: #Esto maneja el movimiento
+	recibir_daño.aplicar_retroceso(_delta)
+	
 	if not jugador_detectado:
 		mi_enemigo.velocity = Vector2.ZERO #Si no detecta a un player se detiene
 		alineado = false
+		mi_enemigo.velocity += recibir_daño.retroceso_pendiente
 		mi_enemigo.move_and_slide()
 		return
 	
@@ -46,6 +50,7 @@ func _physics_process(_delta: float) -> void: #Esto maneja el movimiento
 	if distancia_x <= 8.0 and distancia_y <= margen_alineacion:
 		mi_enemigo.velocity = Vector2.ZERO
 		mirar_al_jugador()
+		mi_enemigo.velocity += recibir_daño.retroceso_pendiente
 		mi_enemigo.move_and_slide()
 		
 		ataque.hacer_ataque()
@@ -74,6 +79,7 @@ func _physics_process(_delta: float) -> void: #Esto maneja el movimiento
 	else:
 		mi_enemigo.velocity = Vector2.ZERO
 	
+	mi_enemigo.velocity += recibir_daño.retroceso_pendiente
 	mi_enemigo.move_and_slide()
 
 func _on_body_detected(body: CharacterBody2D): #Método para actualizar la señal de cuando entra un cuerpo al área

@@ -19,7 +19,7 @@ size = Vector2(32, 80)
 
 [node name="Enemigo" type="CharacterBody2D" unique_id=732803941]
 script = ExtResource("1_nxnwl")
-vida_maxima = 10
+vida_maxima = 50
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=774605992]
 modulate = Color(1, 0, 0.011764706, 1)
