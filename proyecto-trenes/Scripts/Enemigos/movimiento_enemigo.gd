@@ -3,6 +3,8 @@ extends Node #Script creado para manejar el movimiento de los enemigos
 @onready var mi_enemigo: CharacterBody2D = get_parent() #Referencia de quien lo está usando
 @onready var navegacion: NavigationAgent2D = get_parent().get_node("Navegacion") #Referencia para utilizar la navigationagent2d del árbol
 @onready var area_deteccion: Area2D = get_parent().get_node("AreaDeteccion") #Referencia del área 2d que usamos para detectar quien entra en el rango del área
+@onready var area_golpe:Area2D = mi_enemigo.get_node("AreaGolpe")
+@onready var ataque: Node = mi_enemigo.get_node("Ataque")
 
 var jugador_detectado: bool = false #Booleano para controlar el movimiento del enemigo dependiendo de si tomamos o no al player
 var alineado: bool = false
@@ -13,9 +15,15 @@ var desfase_y: float = 0.0
 var lado_ataque: float = 1.0
 var margen_cambio_lado: float = 20.0
 
+var vista_enemigo: Vector2 = Vector2.RIGHT
+
 func _ready() -> void:
 	area_deteccion.body_entered.connect(_on_body_detected) #Señal que se activa cuando entra un player en el área
 	area_deteccion.body_exited.connect(_on_body_exited) #Señal que se activa cuando sale un player del área
+	
+	navegacion.target_desired_distance = 8.0
+	
+	mirar_al_jugador()
 
 func _physics_process(_delta: float) -> void: #Esto maneja el movimiento
 	if not jugador_detectado:
@@ -43,9 +51,12 @@ func _physics_process(_delta: float) -> void: #Esto maneja el movimiento
 	else:
 		navegacion.target_position = Vector2(objetivo_x, objetivo_y)
 		
-		if abs(mi_enemigo.global_position.x - objetivo_x) <= 8.0 and abs(mi_enemigo.global_position.y - objetivo_y) <= margen_alineacion:
+		if abs(mi_enemigo.global_position.x - objetivo_x) <= 8.0: # and abs(mi_enemigo.global_position.y - objetivo_y) <= margen_alineacion:
 			mi_enemigo.velocity = Vector2.ZERO
+			mirar_al_jugador() #Acá, en el ready y en la condicional de abajo es llamado para que mire al pj
+			
 			mi_enemigo.move_and_slide()
+			ataque.hacer_ataque() #Acá llamamos al ataque del enemigo
 			return
 		
 	if not navegacion.is_navigation_finished(): #Esto nos devuelve si el navigation terminó de moverse, sino, le da una nueva posición y un lugar hacia donde moverse con las variables debajo
@@ -53,6 +64,9 @@ func _physics_process(_delta: float) -> void: #Esto maneja el movimiento
 		var direccion = mi_enemigo.global_position.direction_to(siguiente_posicion)
 		
 		mi_enemigo.velocity = direccion * mi_enemigo.velocidad_movimiento
+		
+		mirar_al_jugador()
+		#get_direction(direccion) #Este es otra función que quizás vuelva más adelante
 	
 	else:
 		mi_enemigo.velocity = Vector2.ZERO
@@ -65,7 +79,7 @@ func _on_body_detected(body: CharacterBody2D): #Método para actualizar la seña
 	
 	if body == mi_enemigo.personaje:
 		jugador_detectado = true #Si entra el player la variable cambia a true para poder moverse a su dirección
-		alineado = true
+		alineado = false
 		
 		desfase_y = randf_range(-10.0, 10.0) #Este método es para darle un rango de tolerancia entre -10.0 a 10.0. Para cada enemigo es diferente
 	
@@ -89,3 +103,13 @@ func actualizar_lado_ataque(diferencia_x: float): #Esta función funciona para q
 		lado_ataque = 1.0
 	elif diferencia_x < -margen_cambio_lado:
 		lado_ataque = -1.0
+
+func mirar_al_jugador(): #Este bloque es para que el enemigo esté constantemente mirando al player (quizás más adelante se modifique dependiendo la IA que tenga le enemigo)
+	var diferencia_x = mi_enemigo.personaje.global_position.x - mi_enemigo.global_position.x
+	
+	if diferencia_x > 0:
+		vista_enemigo = Vector2.RIGHT
+	elif  diferencia_x < 0:
+		vista_enemigo = Vector2.LEFT
+	
+	area_golpe.position = vista_enemigo * 100
