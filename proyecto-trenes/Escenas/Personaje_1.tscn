@@ -16,8 +16,6 @@ size = Vector2(32, 80)
 [node name="Personaje" type="CharacterBody2D" unique_id=2056063512]
 script = ExtResource("1_hybwj")
 velocidad_movimiento = 500.0
-duracion_ataque = 3.0
-enfriamiento_ataque = 1.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=119477585]
 texture = ExtResource("1_xsm05")
@@ -38,11 +36,15 @@ debug_color = Color(0, 0.627451, 0.5176471, 0.5372549)
 
 [node name="AtaqueDebil" type="Node" parent="." unique_id=111334787]
 script = ExtResource("4_e8wyo")
-"daño_debil" = 2.0
+"daño_debil" = 5.0
+duracion_ataque_debil = 0.75
+enfriamiento_ataque_debil = 2.0
 
 [node name="AtaqueFuerte" type="Node" parent="." unique_id=1254228571]
 script = ExtResource("5_niof6")
-"daño_fuerte" = 5.0
+"daño_fuerte" = 15.0
+duracion_ataque_fuerte = 1.5
+enfriamiento_ataque_fuerte = 2.0
 
 [node name="HacerDaño" type="Node" parent="." unique_id=659811479]
 script = ExtResource("6_goidb")
