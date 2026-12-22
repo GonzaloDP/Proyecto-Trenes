@@ -5,6 +5,8 @@
 [ext_resource type="Script" uid="uid://bkqhqs64vru16" path="res://Scripts/Personaje/movimiento_personajes.gd" id="3_u2xbl"]
 [ext_resource type="Script" uid="uid://cqywdl0llgvb4" path="res://Scripts/Personaje/ataque_debil_personaje.gd" id="4_e8wyo"]
 [ext_resource type="Script" uid="uid://cn4b6s86j8qlw" path="res://Scripts/Personaje/ataque_fuerte_personaje.gd" id="5_niof6"]
+[ext_resource type="Script" uid="uid://d1tjwejv3ti4m" path="res://Scripts/Personaje/hacer_daño.gd" id="6_goidb"]
+[ext_resource type="Script" uid="uid://dj2kfjo3cea6p" path="res://Scripts/Personaje/recibir_daño.gd" id="7_p20hq"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_n4n7x"]
 radius = 64.49806
@@ -14,9 +16,8 @@ size = Vector2(32, 80)
 
 [node name="Personaje" type="CharacterBody2D" unique_id=2056063512]
 script = ExtResource("1_hybwj")
+vida_maxima = 20
 velocidad_movimiento = 500.0
-duracion_ataque = 3.0
-enfriamiento_ataque = 1.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=119477585]
 texture = ExtResource("1_xsm05")
@@ -37,6 +38,20 @@ debug_color = Color(0, 0.627451, 0.5176471, 0.5372549)
 
 [node name="AtaqueDebil" type="Node" parent="." unique_id=111334787]
 script = ExtResource("4_e8wyo")
+"daño_debil" = 5.0
+duracion_ataque_debil = 0.75
+enfriamiento_ataque_debil = 2.0
 
 [node name="AtaqueFuerte" type="Node" parent="." unique_id=1254228571]
 script = ExtResource("5_niof6")
+"daño_fuerte" = 15.0
+duracion_ataque_fuerte = 1.5
+enfriamiento_ataque_fuerte = 2.0
+
+[node name="HacerDaño" type="Node" parent="." unique_id=659811479]
+script = ExtResource("6_goidb")
+
+[node name="TomarDaño" type="Node" parent="." unique_id=132096310]
+script = ExtResource("7_p20hq")
+
+[connection signal="body_entered" from="Ataques" to="HacerDaño" method="_on_ataques_body_entered"]
