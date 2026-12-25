@@ -29,6 +29,11 @@ func _ready() -> void:
 func _physics_process(_delta: float) -> void: #Esto maneja el movimiento
 	recibir_daño.aplicar_retroceso(_delta)
 	
+	if recibir_daño.en_retroceso:
+		mi_enemigo.velocity = recibir_daño.retroceso_pendiente
+		mi_enemigo.move_and_slide()
+		return
+	
 	if not jugador_detectado:
 		mi_enemigo.velocity = Vector2.ZERO #Si no detecta a un player se detiene
 		alineado = false

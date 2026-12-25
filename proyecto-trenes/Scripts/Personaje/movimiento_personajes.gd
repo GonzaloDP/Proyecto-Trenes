@@ -9,6 +9,11 @@ var vista_personaje: Vector2 = Vector2.RIGHT
 func _physics_process(_delta: float) -> void:
 	recibir_daño.aplicar_retroceso(_delta)
 	
+	if recibir_daño.en_retroceso:
+		personaje.velocity = recibir_daño.retroceso_pendiente
+		personaje.move_and_slide()
+		return
+	
 	if personaje.puede_moverse:
 		var direction = Input.get_vector("izquierda","derecha","arriba","abajo")
 		personaje.velocity = direction * personaje.velocidad_movimiento
