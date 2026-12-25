@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dmv3ufqv20ugx"]
+
+[ext_resource type="Texture2D" uid="uid://b4yfjlxut3viv" path="res://icon.svg" id="1_sx7tm"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_w4o5q"]
+
+[node name="Moneda" type="Node2D" unique_id=850473970]
+
+[node name="Area2D" type="Area2D" parent="." unique_id=157512059]
+
+[node name="Sprite2D" type="Sprite2D" parent="Area2D" unique_id=1095186305]
+modulate = Color(1, 1, 0, 1)
+scale = Vector2(0.125, 0.125)
+texture = ExtResource("1_sx7tm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1016806563]
+shape = SubResource("CircleShape2D_w4o5q")
