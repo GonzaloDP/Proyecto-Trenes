@@ -10,4 +10,3 @@ scale = Vector2(3.77, 3.77)
 texture = ExtResource("1_0fnwi")
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=440551853]
-color = Color(0.60375273, 0.9804085, 0.60809296, 1)
