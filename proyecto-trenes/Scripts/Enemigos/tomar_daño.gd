@@ -32,4 +32,8 @@ func aplicar_retroceso(_delta: float): #Función que controla para dónde y cuan
 		retroceso_pendiente = Vector2.ZERO
 
 func morir(): #Literalmente si tiene cero o menos de vida, desaparece xd
-	mi_enemigo.queue_free()
+	var _monedas = mi_enemigo.monedas.instantiate()
+	mi_enemigo.get_parent().add_child(_monedas)
+	_monedas.global_position = mi_enemigo.global_position
+	
+	mi_enemigo.queue_free() #Aca aparece un error que en un futuro puede generar problemas. INVESTIGAR COMO ARREGLAR
