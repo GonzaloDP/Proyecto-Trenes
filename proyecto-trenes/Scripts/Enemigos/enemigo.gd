@@ -1,5 +1,6 @@
 extends CharacterBody2D
 class_name Enemigo #Clase Enemigo para referenciar como objeto independiente
+signal derrotado
 
 @onready var tomar_daño = get_node("TomarDaño")
 

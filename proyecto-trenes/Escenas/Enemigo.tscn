@@ -18,8 +18,12 @@ radius = 336.0
 size = Vector2(32, 80)
 
 [node name="Enemigo" type="CharacterBody2D" unique_id=732803941]
+collision_layer = 4
+collision_mask = 3
 script = ExtResource("1_nxnwl")
 vida_maxima = 50
+velocidad_movimiento = 400.0
+distancia_ataque = 130.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=774605992]
 modulate = Color(1, 0, 0.011764706, 1)
@@ -28,22 +32,26 @@ texture = ExtResource("1_rh4lt")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=536984199]
 shape = SubResource("CircleShape2D_austa")
 
-[node name="TomarPersonaje" type="Node" parent="." unique_id=600300051]
-script = ExtResource("3_hbr6x")
-
 [node name="Navegacion" type="NavigationAgent2D" parent="." unique_id=2143222454]
 
 [node name="AreaDeteccion" type="Area2D" parent="." unique_id=1637291730]
+collision_layer = 0
+collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AreaDeteccion" unique_id=539808879]
 shape = SubResource("CircleShape2D_hbr6x")
 debug_color = Color(0.9882353, 0.7882353, 0.85490197, 0.25882354)
 
 [node name="AreaGolpe" type="Area2D" parent="." unique_id=1299210495]
+collision_layer = 0
+collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AreaGolpe" unique_id=714946663]
 shape = SubResource("RectangleShape2D_austa")
 disabled = true
+
+[node name="TomarPersonaje" type="Node" parent="." unique_id=600300051]
+script = ExtResource("3_hbr6x")
 
 [node name="Movimiento" type="Node" parent="." unique_id=483295178]
 script = ExtResource("4_id87n")

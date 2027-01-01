@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dml8ktnk7i2wl"]
+
+[ext_resource type="Script" uid="uid://csf3c6ayr7y4t" path="res://Scripts/Screens/punto_de_spawn.gd" id="1_p5n5c"]
+
+[node name="PuntoDeSpawn" type="Marker2D" unique_id=1015086626]
+script = ExtResource("1_p5n5c")

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://co5m32dyn48i1"]
+
+[ext_resource type="Script" uid="uid://0vncn5yr3ot1" path="res://Scripts/Screens/activador_spawn.gd" id="1_t0b2x"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u6akt"]
+size = Vector2(16, 512)
+
+[node name="ActivadorSpawn" type="Area2D" unique_id=870874172]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_t0b2x")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1480813387]
+shape = SubResource("RectangleShape2D_u6akt")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

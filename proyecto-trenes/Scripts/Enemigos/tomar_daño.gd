@@ -36,4 +36,5 @@ func morir(): #Literalmente si tiene cero o menos de vida, desaparece xd
 	mi_enemigo.get_parent().add_child(_monedas)
 	_monedas.global_position = mi_enemigo.global_position
 	
+	mi_enemigo.derrotado.emit()
 	mi_enemigo.queue_free() #Aca aparece un error que en un futuro puede generar problemas. INVESTIGAR COMO ARREGLAR

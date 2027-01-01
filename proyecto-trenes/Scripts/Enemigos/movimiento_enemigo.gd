@@ -7,6 +7,9 @@ extends Node #Script creado para manejar el movimiento de los enemigos
 @onready var ataque: Node = mi_enemigo.get_node("Ataque")
 @onready var recibir_daño: Node = mi_enemigo.get_node("TomarDaño")
 
+@export var velocidad_salida: float = 120.0 #Variable que controla la velocidad de salida en el spawn
+@export var duracion_salida: float = 0.3 #Variable que indica cuanto dura el tiempo en que sale
+
 var jugador_detectado: bool = false #Booleano para controlar el movimiento del enemigo dependiendo de si tomamos o no al player
 var alineado: bool = false
 
@@ -15,14 +18,21 @@ var margen_reajuste: float = 5.0
 var desfase_y: float = 0.0
 var lado_ataque: float = 1.0
 var margen_cambio_lado: float = 20.0
+var margen_llegada: float = 5.0
 
 var vista_enemigo: Vector2 = Vector2.RIGHT
+
+var direccion_spawn: Vector2 = Vector2.ZERO
+var tiempo_salida: float = 0.0
 
 func _ready() -> void:
 	area_deteccion.body_entered.connect(_on_body_detected) #Señal que se activa cuando entra un player en el área
 	area_deteccion.body_exited.connect(_on_body_exited) #Señal que se activa cuando sale un player del área
 	
-	navegacion.target_desired_distance = 8.0
+	navegacion.target_desired_distance = margen_llegada
+	
+	await get_tree().physics_frame
+	navegacion.target_position = mi_enemigo.personaje.global_position
 	
 	mirar_al_jugador()
 
@@ -31,6 +41,13 @@ func _physics_process(_delta: float) -> void: #Esto maneja el movimiento
 	
 	if recibir_daño.en_retroceso:
 		mi_enemigo.velocity = recibir_daño.retroceso_pendiente
+		mi_enemigo.move_and_slide()
+		return
+	
+	if tiempo_salida > 0.0:
+		tiempo_salida -= _delta
+		
+		mi_enemigo.velocity = direccion_spawn * velocidad_salida
 		mi_enemigo.move_and_slide()
 		return
 	
@@ -52,7 +69,7 @@ func _physics_process(_delta: float) -> void: #Esto maneja el movimiento
 	var distancia_x = abs(mi_enemigo.global_position.x - objetivo_x)
 	var distancia_y = abs(mi_enemigo.global_position.y - objetivo_y)
 	
-	if distancia_x <= 8.0 and distancia_y <= margen_alineacion:
+	if distancia_x <= margen_llegada and distancia_y <= margen_alineacion:
 		mi_enemigo.velocity = Vector2.ZERO
 		mirar_al_jugador()
 		mi_enemigo.velocity += recibir_daño.retroceso_pendiente
@@ -126,4 +143,8 @@ func mirar_al_jugador(): #Este bloque es para que el enemigo esté constantement
 	elif  diferencia_x < 0:
 		vista_enemigo = Vector2.LEFT
 	
-	area_golpe.position = vista_enemigo * 100
+	area_golpe.position = vista_enemigo * mi_enemigo.distancia_ataque #Exportar variable de distancia de golpe del enemigo
+
+func iniciar_salida(direccion: Vector2): #Acá esta la llamada
+	direccion_spawn = direccion.normalized()
+	tiempo_salida = duracion_salida
