@@ -1,21 +1,74 @@
 [gd_scene format=3 uid="uid://dmv3ufqv20ugx"]
 
 [ext_resource type="Script" uid="uid://bk7g1i38c04pf" path="res://Scripts/Objetos/Moneda/moneda.gd" id="1_rxctr"]
-[ext_resource type="Texture2D" uid="uid://b4yfjlxut3viv" path="res://icon.svg" id="1_sx7tm"]
+[ext_resource type="Texture2D" uid="uid://fw58oka55tav" path="res://Arte/Moneda_sheet.png" id="2_rxctr"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_w4o5q"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xxydt"]
+atlas = ExtResource("2_rxctr")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0don1"]
+atlas = ExtResource("2_rxctr")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ykh87"]
+atlas = ExtResource("2_rxctr")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fdjrc"]
+atlas = ExtResource("2_rxctr")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ir0fm"]
+atlas = ExtResource("2_rxctr")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m7si0"]
+atlas = ExtResource("2_rxctr")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fe8xs"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xxydt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0don1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ykh87")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fdjrc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ir0fm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m7si0")
+}],
+"loop": 1,
+"name": &"Money",
+"speed": 12.0
+}]
 
 [node name="Moneda" type="Node2D" unique_id=850473970]
 script = ExtResource("1_rxctr")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=157512059]
 
-[node name="Sprite2D" type="Sprite2D" parent="Area2D" unique_id=1095186305]
-modulate = Color(1, 1, 0, 1)
-scale = Vector2(0.125, 0.125)
-texture = ExtResource("1_sx7tm")
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1016806563]
 shape = SubResource("CircleShape2D_w4o5q")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Area2D" unique_id=1867577745]
+scale = Vector2(0.785, 0.785)
+sprite_frames = SubResource("SpriteFrames_fe8xs")
+animation = &"Money"
+autoplay = "Money"
+frame = 3
+frame_progress = 0.38092867
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
